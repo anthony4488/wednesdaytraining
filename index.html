@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wednesday Training</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            font-size: 1.8em;
+            color: #667eea;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .workout-box {
+            background: #f8f9ff;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .workout-box h3 {
+            color: #764ba2;
+            margin-bottom: 15px;
+        }
+        
+        .interval {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .interval-label {
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .interval-value {
+            background: #667eea;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        
+        .progression-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .week-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #667eea;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .week-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .week-number {
+            font-size: 1.2em;
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .rounds {
+            font-size: 2em;
+            color: #764ba2;
+            font-weight: bold;
+        }
+        
+        .rounds-label {
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        .highlight {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .optional-badge {
+            display: inline-block;
+            background: #28a745;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+        
+        .shuttle-details {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 2px dashed #28a745;
+        }
+        
+        .shuttle-stat {
+            display: inline-block;
+            margin: 5px 10px;
+            padding: 8px 15px;
+            background: #d4edda;
+            color: #155724;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .visual-box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .rep-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .rep-card {
+            background: #f8f9ff;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #667eea;
+            text-align: center;
+        }
+
+        .rep-number {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .rep-label {
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        .time-box {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff3cd;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏃‍♂️ Wednesday Training</h1>
+            <p>Hill Sprints & Shuttle Runs</p>
+        </div>
+        
+        <div class="content">
+            <!-- HILL SPRINTS -->
+            <div class="section">
+                <h2 class="section-title">Hill Sprint Workout</h2>
+                
+                <div class="workout-box">
+                    <h3>📍 Location</h3>
+                    <p>Slight incline hill (30-60 meters long)</p>
+                </div>
+                
+                <div class="workout-box">
+                    <h3>⏱️ Work/Rest Intervals</h3>
+                    <div class="interval">
+                        <span class="interval-label">Sprint Up</span>
+                        <span class="interval-value">10 seconds ON</span>
+                    </div>
+                    <div class="interval">
+                        <span class="interval-label">Walk/Jog Down</span>
+                        <span class="interval-value">30 seconds OFF</span>
+                    </div>
+                    <div class="interval">
+                        <span class="interval-label">Rest Between Rounds</span>
+                        <span class="interval-value">2 minutes</span>
+                    </div>
+                </div>
+                
+                <div class="workout-box">
+                    <h3>📈 Weekly Progression</h3>
+                    <p style="margin-bottom: 20px;">Start with 3 rounds and add 1 round each week until you reach 5 rounds</p>
+                    <div class="progression-grid">
+                        <div class="week-card">
+                            <div class="week-number">Week 1</div>
+                            <div class="rounds">3</div>
+                            <div class="rounds-label">rounds × 3 reps</div>
+                        </div>
+                        <div class="week-card">
+                            <div class="week-number">Week 2</div>
+                            <div class="rounds">4</div>
+                            <div class="rounds-label">rounds × 3 reps</div>
+                        </div>
+                        <div class="week-card">
+                            <div class="week-number">Week 3+</div>
+                            <div class="rounds">5</div>
+                            <div class="rounds-label">rounds × 3 reps</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="highlight">
+                    <strong>Structure:</strong> 3 reps per round with 30 seconds rest between each rep, then 2 minutes rest before the next round.
+                </div>
+            </div>
+            
+            <!-- SHUTTLE RUNS -->
+            <div class="section">
+                <h2 class="section-title">Optional Add-On: Shuttle Runs</h2>
+                <span class="optional-badge">✓ Only if energy permits</span>
+                
+                <div class="workout-box">
+                    <h3>🎯 Shuttle Details</h3>
+                    <div class="shuttle-details">
+                        <div class="shuttle-stat">📏 50 meters per rep</div>
+                        <div class="shuttle-stat">🔄 6 reps per round</div>
+                        <div class="shuttle-stat">⏰ Under 1 minute total</div>
+                        <div class="shuttle-stat">🔁 3 rounds</div>
+                        <div class="shuttle-stat">💤 3 min rest between rounds</div>
+                    </div>
+                    <p style="margin-top: 15px;"><em>Note: 1 rep = 50m one way. 6 reps = 3 complete round trips</em></p>
+                </div>
+                
+                <div class="workout-box">
+                    <h3>📊 Shuttle Visualization</h3>
+                    <div class="visual-box">
+                        <p style="text-align: center; font-weight: bold; margin-bottom: 20px; font-size: 1.2em;">Shuttle Pattern</p>
+                        <svg viewBox="0 0 600 150" style="width: 100%; max-width: 600px; display: block; margin: 0 auto;">
+                            <!-- Goal Line -->
+                            <line x1="50" y1="20" x2="50" y2="130" stroke="#667eea" stroke-width="4"/>
+                            <text x="50" y="15" text-anchor="middle" font-size="14" font-weight="bold" fill="#667eea">GOAL</text>
+                            
+                            <!-- Halfway Line -->
+                            <line x1="550" y1="20" x2="550" y2="130" stroke="#28a745" stroke-width="4" stroke-dasharray="5,5"/>
+                            <text x="550" y="15" text-anchor="middle" font-size="14" font-weight="bold" fill="#28a745">HALFWAY</text>
+                            
+                            <!-- Distance markers -->
+                            <line x1="50" y1="75" x2="550" y2="75" stroke="#ccc" stroke-width="2"/>
+                            <polygon points="550,75 540,70 540,80" fill="#ccc"/>
+                            <text x="300" y="65" text-anchor="middle" font-size="14" fill="#667eea" font-weight="bold">Rep 1: 50m →</text>
+                            
+                            <line x1="550" y1="85" x2="50" y2="85" stroke="#ccc" stroke-width="2"/>
+                            <polygon points="50,85 60,80 60,90" fill="#ccc"/>
+                            <text x="300" y="100" text-anchor="middle" font-size="14" fill="#28a745" font-weight="bold">Rep 2: ← 50m</text>
+                            
+                            <!-- Runner animation path -->
+                            <path d="M 50 50 L 550 50" stroke="#764ba2" stroke-width="3" fill="none" stroke-dasharray="5,5"/>
+                            <path d="M 550 100 L 50 100" stroke="#764ba2" stroke-width="3" fill="none" stroke-dasharray="5,5"/>
+                            
+                            <!-- Runner icon -->
+                            <circle cx="50" cy="50" r="8" fill="#667eea"/>
+                            <text x="50" y="55" text-anchor="middle" font-size="16" fill="white">▶</text>
+                        </svg>
+                        <p style="text-align: center; margin-top: 20px; color: #666; font-size: 1.1em;">
+                            <strong>Rep 1:</strong> Sprint GOAL → HALFWAY (50m)<br>
+                            <strong>Rep 2:</strong> Sprint HALFWAY → GOAL (50m)<br>
+                            <em>2 reps = 1 complete round trip</em>
+                        </p>
+                    </div>
+                    
+                    <div class="visual-box">
+                        <p style="text-align: center; font-weight: bold; margin-bottom: 20px; font-size: 1.2em;">One Complete Round (6 Reps)</p>
+                        <div class="rep-grid">
+                            <div class="rep-card">
+                                <div class="rep-number">Rep 1</div>
+                                <div class="rep-label">50m to halfway</div>
+                            </div>
+                            <div class="rep-card">
+                                <div class="rep-number">Rep 2</div>
+                                <div class="rep-label">50m back to goal</div>
+                            </div>
+                            <div class="rep-card">
+                                <div class="rep-number">Rep 3</div>
+                                <div class="rep-label">50m to halfway</div>
+                            </div>
+                            <div class="rep-card">
+                                <div class="rep-number">Rep 4</div>
+                                <div class="rep-label">50m back to goal</div>
+                            </div>
+                            <div class="rep-card">
+                                <div class="rep-number">Rep 5</div>
+                                <div class="rep-label">50m to halfway</div>
+                            </div>
+                            <div class="rep-card">
+                                <div class="rep-number">Rep 6</div>
+                                <div class="rep-label">50m back to goal</div>
+                            </div>
+                        </div>
+                        <div class="time-box">
+                            ⏱️ Complete all 6 reps in under 1 minute
+                        </div>
+                        <div style="margin-top: 15px; text-align: center; color: #666; font-size: 1.1em;">
+                            <strong>Total: 300 meters per round (6 × 50m)</strong><br>
+                            <em>= 3 complete round trips</em>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SAMPLE TIMELINE -->
+            <div class="section">
+                <h2 class="section-title">📋 Sample Week 1 Timeline</h2>
+                
+                <div class="workout-box">
+                    <h3>Part 1: Hill Sprints</h3>
+                    <ol style="line-height: 2;">
+                        <li><strong>Round 1:</strong> 3 sprints (10s work / 30s rest between each)</li>
+                        <li><strong>Rest:</strong> 2 minutes</li>
+                        <li><strong>Round 2:</strong> 3 sprints (10s work / 30s rest between each)</li>
+                        <li><strong>Rest:</strong> 2 minutes</li>
+                        <li><strong>Round 3:</strong> 3 sprints (10s work / 30s rest between each)</li>
+                    </ol>
+                </div>
+                
+                <div class="workout-box" style="border-left-color: #28a745;">
+                    <h3>Part 2: Shuttles (Optional)</h3>
+                    <ol style="line-height: 2;">
+                        <li><strong>Round 1:</strong> 6 × 50m reps (complete under 1 min)</li>
+                        <li><strong>Rest:</strong> 3 minutes</li>
+                        <li><strong>Round 2:</strong> 6 × 50m reps (complete under 1 min)</li>
+                        <li><strong>Rest:</strong> 3 minutes</li>
+                        <li><strong>Round 3:</strong> 6 × 50m reps (complete under 1 min)</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
